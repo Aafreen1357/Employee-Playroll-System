@@ -1,0 +1,32 @@
+on 29 July I created synopsis..I'm thinking of creating app.py in python and finalize the database. I aim is to manage salary of employee..even tough i don't know anything about it. I'm very excited for this project bcz i'll practice creating cookies for very first time in my life.
+
+on 1 August I created Organization Table -
+| Column Name        | Data Type                  | Description                    |
+| ------------------ | -------------------------- | ------------------------------ |
+| `org_id`           | INT (PK, AUTO\_INCREMENT)  | Unique ID for the organization |
+| `org_name`         | VARCHAR(100)               | Name of the organization       |
+| `registration_no`  | VARCHAR(50)                | Government registration number |
+| `established_year` | YEAR                       | Year of establishment          |
+| `industry_type`    | VARCHAR(100)               | Type of business/industry      |
+| `contact_email`    | VARCHAR(100)               | Official email                 |
+| `contact_phone`    | VARCHAR(15)                | Official phone number          |
+| `address`          | TEXT                       | Full address                   |
+| `city`             | VARCHAR(50)                | City                           |
+| `state`            | VARCHAR(50)                | State                          |
+| `country`          | VARCHAR(50)                | Country                        |
+| `status`           | ENUM('Active', 'Inactive') | Organization status            |
+| `created_at`       | DATETIME                   | Record creation timestamp      |
+| `updated_at`       | DATETIME                   | Record update timestamp        |
+| secondary_num      | VARCHAR(15)                |                                |  
+and owner Table
+| Column Name   | Data Type                 | Description                  |
+| ------------- | ------------------------- | ---------------------------- |
+| `owner_id`    | INT (PK, AUTO\_INCREMENT) | Unique ID for owner          |
+| `full_name`   | VARCHAR(100)              | Owner's full name            |
+| `email`       | VARCHAR(100)              | Email address                |
+| `phone`       | VARCHAR(15)               | Phone number                 |
+| `designation` | VARCHAR(50)               | e.g., Founder, CEO, Partner  |
+| `org_id`      | INT (FK)                  | Linked to Organization table |
+My organization registration successfully done...i learned something new (static>scripts)
+27 sept
+I realised an owner may have multiple orgs. i decided to change database structure

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Payroll System - Welcome</title>
+    <script src="{{ url_for('static', filename='scripts/welcome_page.js') }}" defer></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            200: '#fde68a',
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                            800: '#92400e',
+                            900: '#78350f',
+                        },
+                        golden: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            200: '#fde68a',
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                            800: '#92400e',
+                            900: '#78350f',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+    <!-- Navigation -->
+    <nav class="bg-white dark:bg-gray-800 shadow-lg transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <i class="fas fa-calculator text-golden-600 text-2xl mr-3"></i>
+                    <span class="text-xl font-bold text-gray-900 dark:text-white">PayrollPro</span>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <!-- Theme Toggle -->
+                    <button id="themeToggle" class="p-2 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors duration-200">
+                        <i id="themeIcon" class="fas fa-moon text-gray-600 dark:text-gray-300"></i>
+                    </button>
+                    
+                    <!-- Auth Buttons -->
+                    <button id="loginBtn" class="px-4 py-2 text-golden-600 dark:text-golden-400 hover:text-golden-700 dark:hover:text-golden-300 font-medium transition-colors duration-200">
+                        Login
+                    </button>
+                    <button id="signupBtn" class="px-6 py-2 bg-golden-600 hover:bg-golden-700 text-white rounded-lg font-medium transition-colors duration-200">
+                        Sign Up
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-golden-50 to-amber-100 dark:from-gray-800 dark:to-gray-900 py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-6xl font-bold text-gray-900 dark:text-white mb-6">
+                    Employee Payroll System
+                </h1>
+                <p class="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
+                    Streamline your payroll management with our comprehensive, secure, and user-friendly system. 
+                    Manage employee salaries, deductions, taxes, and generate reports with ease.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button id="getStartedBtn" class="px-8 py-3 bg-golden-600 hover:bg-golden-700 text-white rounded-lg font-semibold text-lg transition-colors duration-200">
+                        Get Started
+                    </button>
+                    <button class="px-8 py-3 border-2 border-golden-600 text-golden-600 dark:text-golden-400 hover:bg-golden-600 hover:text-white rounded-lg font-semibold text-lg transition-all duration-200">
+                        Learn More
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Organization Registration Section -->
+    <section class="py-20 bg-gradient-to-r from-golden-50 to-yellow-50 dark:from-gray-900 dark:to-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+                    Register Your Organization
+                </h2>
+                <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-8">
+                    Start managing your company's payroll today. Register your organization and get access to all premium features.
+                </p>
+                <button id="registerOrgBtn" class="px-8 py-4 bg-golden-600 hover:bg-golden-700 text-white rounded-xl font-semibold text-lg shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105">
+                    <i class="fas fa-building mr-3"></i>
+                    Register Organization
+                </button>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 mt-16">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-golden-100 dark:bg-golden-900 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-clipboard-list text-golden-600 dark:text-golden-400 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Easy Setup</h3>
+                    <p class="text-gray-600 dark:text-gray-300">Quick and simple organization registration process</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-golden-100 dark:bg-golden-900 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-users-cog text-golden-600 dark:text-golden-400 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Team Management</h3>
+                    <p class="text-gray-600 dark:text-gray-300">Manage all your employees from one dashboard</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-golden-100 dark:bg-golden-900 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-chart-line text-golden-600 dark:text-golden-400 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Growth Tracking</h3>
+                    <p class="text-gray-600 dark:text-gray-300">Monitor payroll expenses and business growth</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 bg-white dark:bg-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+                    Why Choose Our Payroll System?
+                </h2>
+                <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                    Our system offers comprehensive features to handle all your payroll needs efficiently and securely.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-gray-50 dark:bg-gray-700 p-8 rounded-xl hover:shadow-lg transition-shadow duration-300">
+                    <div class="w-12 h-12 bg-golden-100 dark:bg-golden-900 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-users text-golden-600 dark:text-golden-400 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Employee Management</h3>
+                    <p class="text-gray-600 dark:text-gray-300">Easily manage employee information, roles, and departments with our intuitive interface.</p>
+                </div>
+                
+                <div class="bg-gray-50 dark:bg-gray-700 p-8 rounded-xl hover:shadow-lg transition-shadow duration-300">
+                    <div class="w-12 h-12 bg-golden-100 dark:bg-golden-900 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-calculator text-golden-600 dark:text-golden-400 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Automated Calculations</h3>
+                    <p class="text-gray-600 dark:text-gray-300">Automatic salary calculations including taxes, deductions, and overtime payments.</p>
+                </div>
+                
+                <div class="bg-gray-50 dark:bg-gray-700 p-8 rounded-xl hover:shadow-lg transition-shadow duration-300">
+                    <div class="w-12 h-12 bg-golden-100 dark:bg-golden-900 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-chart-bar text-golden-600 dark:text-golden-400 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Detailed Reports</h3>
+                    <p class="text-gray-600 dark:text-gray-300">Generate comprehensive payroll reports and analytics for better decision making.</p>
+                </div>
+                
+                <div class="bg-gray-50 dark:bg-gray-700 p-8 rounded-xl hover:shadow-lg transition-shadow duration-300">
+                    <div class="w-12 h-12 bg-golden-100 dark:bg-golden-900 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-shield-alt text-golden-600 dark:text-golden-400 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Secure & Compliant</h3>
+                    <p class="text-gray-600 dark:text-gray-300">Bank-level security with full compliance to labor laws and tax regulations.</p>
+                </div>
+                
+                <div class="bg-gray-50 dark:bg-gray-700 p-8 rounded-xl hover:shadow-lg transition-shadow duration-300">
+                    <div class="w-12 h-12 bg-golden-100 dark:bg-golden-900 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-mobile-alt text-golden-600 dark:text-golden-400 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Mobile Friendly</h3>
+                    <p class="text-gray-600 dark:text-gray-300">Access your payroll system anywhere, anytime with our responsive design.</p>
+                </div>
+                
+                <div class="bg-gray-50 dark:bg-gray-700 p-8 rounded-xl hover:shadow-lg transition-shadow duration-300">
+                    <div class="w-12 h-12 bg-golden-100 dark:bg-golden-900 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-headset text-golden-600 dark:text-golden-400 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">24/7 Support</h3>
+                    <p class="text-gray-600 dark:text-gray-300">Round-the-clock customer support to help you with any queries or issues.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white dark:bg-gray-800 rounded-xl p-8 w-full max-w-md mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Login</h2>
+                <button id="closeLogin" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <div class="mb-4 p-3 bg-golden-50 dark:bg-golden-900/20 border border-golden-200 dark:border-golden-800 rounded-lg">
+                <p class="text-sm text-golden-700 dark:text-golden-300">
+                    <i class="fas fa-info-circle mr-2"></i>
+                    If you're an organization owner, use your organization's primary email to log in.
+                </p>
+            </div>
+            
+            <form id="loginForm">
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Email</label>
+                    <input type="email" id="loginEmail" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-golden-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Password</label>
+                    <input type="password" id="loginPassword" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-golden-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+                </div>
+                
+                <button type="submit" class="w-full bg-golden-600 hover:bg-golden-700 text-white py-3 rounded-lg font-semibold transition-colors duration-200">
+                    Login
+                </button>
+            </form>
+            
+            <p class="text-center text-sm text-gray-600 dark:text-gray-400 mt-4">
+                Don't have an account? 
+                <button id="switchToSignup" class="text-golden-600 dark:text-golden-400 hover:underline">Sign up</button>
+            </p>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white dark:bg-gray-800 rounded-xl p-8 w-full max-w-md mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Sign Up</h2>
+                <button id="closeSignup" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <form id="signupForm">
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Full Name</label>
+                    <input type="text" id="signupName" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-golden-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Email</label>
+                    <input type="email" id="signupEmail" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-golden-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Phone Number</label>
+                    <input type="tel" id="signupPhone" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-golden-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Password</label>
+                    <input type="password" id="signupPassword" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-golden-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Confirm Password</label>
+                    <input type="password" id="signupConfirmPassword" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-golden-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+                </div>
+                
+                <button type="submit" class="w-full bg-golden-600 hover:bg-golden-700 text-white py-3 rounded-lg font-semibold transition-colors duration-200">
+                    Sign Up
+                </button>
+            </form>
+            
+            <p class="text-center text-sm text-gray-600 dark:text-gray-400 mt-4">
+                Already have an account? 
+                <button id="switchToLogin" class="text-golden-600 dark:text-golden-400 hover:underline">Login</button>
+            </p>
+        </div>
+    </div>
+
+    <!-- Organization Registration Modal -->
+    <div id="orgModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white dark:bg-gray-800 rounded-xl p-8 w-full max-w-2xl mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Register Organization</h2>
+                <button id="closeOrg" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <form id="orgForm" method="POST">
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Organization Name *</label>
+                        <input type="text" id="orgName" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-golden-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Owner Name *</label>
+                        <input type="text" id="orgOwnerName" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-golden-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Primary Email *</label>
+                    <input type="email" id="orgEmail" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-golden-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">This will be used for login and official communications</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Primary Phone *</label>
+                        <input type="tel" id="orgPrimaryPhone" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-golden-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Secondary Phone</label>
+                        <input type="tel" id="orgSecondaryPhone" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-golden-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Address *</label>
+                    <textarea id="orgAddress" required rows="3" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-golden-500 focus:border-transparent dark:bg-gray-700 dark:text-white resize-none"></textarea>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">GST Number (Optional)</label>
+                    <input type="text" id="orgGST" placeholder="e.g., 22AAAAA0000A1Z5" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-golden-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Enter your GST number if applicable</p>
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Password *</label>
+                    <input type="password" id="orgPassword" required class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-golden-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Minimum 8 characters with at least one number and special character</p>
+                </div>
+                
+                <div class="mb-6">
+                    <label class="flex items-center">
+                        <input type="checkbox" id="orgTerms" required class="w-4 h-4 text-golden-600 bg-gray-100 border-gray-300 rounded focus:ring-golden-500 dark:focus:ring-golden-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+                        <span class="ml-2 text-sm text-gray-700 dark:text-gray-300">
+                            I agree to the <a href="#" class="text-golden-600 dark:text-golden-400 hover:underline">Terms of Service</a> and <a href="#" class="text-golden-600 dark:text-golden-400 hover:underline">Privacy Policy</a>
+                        </span>
+                    </label>
+                </div>
+                
+                <button type="submit" class="w-full bg-golden-600 hover:bg-golden-700 text-white py-3 rounded-lg font-semibold transition-colors duration-200">
+                    Register Organization
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 dark:bg-gray-950 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-calculator text-golden-400 text-2xl mr-3"></i>
+                        <span class="text-xl font-bold">PayrollPro</span>
+                    </div>
+                    <p class="text-gray-400">
+                        The most comprehensive employee payroll management system for modern businesses.
+                    </p>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Features</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>Employee Management</li>
+                        <li>Salary Calculations</li>
+                        <li>Tax Management</li>
+                        <li>Report Generation</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Support</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>Help Center</li>
+                        <li>Documentation</li>
+                        <li>Contact Support</li>
+                        <li>Training</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Contact</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><i class="fas fa-envelope mr-2"></i>support@payrollpro.com</li>
+                        <li><i class="fas fa-phone mr-2"></i>+1 (555) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt mr-2"></i>123 Business St, City</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 PayrollPro. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    
+</body>
+</html>
